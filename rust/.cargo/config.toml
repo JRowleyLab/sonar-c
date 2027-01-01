@@ -1,0 +1,5 @@
+# hdf5-sys (the `.cool` reader) needs the system HDF5 headers/libraries. Debian/Ubuntu put the
+# serial build here; override with `HDF5_DIR=... cargo build` on other systems, or build
+# without cooler support: `cargo build --release --no-default-features`.
+[env]
+HDF5_DIR = { value = "/usr/lib/x86_64-linux-gnu/hdf5/serial", force = false }
