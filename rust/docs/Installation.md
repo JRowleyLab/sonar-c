@@ -5,7 +5,7 @@
 | Need | For | Notes |
 |---|---|---|
 | Rust toolchain (`cargo`) | building | Developed and tested with Rust 1.81. Install from <https://rustup.rs>. |
-| HDF5 development files | `.cool` / `.mcool` input | Optional. Debian/Ubuntu: `sudo apt-get install libhdf5-dev`. |
+| HDF5 development files | `.cool` / `.mcool` input to `norm`, `add-norm` and `run` | Optional. Debian/Ubuntu: `sudo apt-get install libhdf5-dev`. |
 | Java and a `juicer_tools` jar | writing a normalization into a `.hic` | Optional. Only `sonar add-norm --out` and `sonar run --juicer_tools` use it. |
 
 Loop calling, noise tracks and APA need neither Java nor Python.

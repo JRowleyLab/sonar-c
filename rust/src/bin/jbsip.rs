@@ -164,7 +164,11 @@ fn main() -> Result<()> {
             .par_iter()
             .flat_map(|&s| {
                 let (ome, nrm) = sip::build_tile(&norm_obs, &expected, s, a.mat);
-                sip::call_tile(&ome, &nrm, s, &p)
+                let mut loops = sip::call_tile(&ome, &nrm, s, &p);
+                // same test as `sip::run_chrom` (CoordinatesCorrection.imageToGenomeCoordinate):
+                // the +-2-bin re-centring can walk a maximum back inside `diag`
+                loops.retain(|l| l.x.abs_diff(l.y) > p.diag);
+                loops
             })
             .collect();
 

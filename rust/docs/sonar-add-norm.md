@@ -42,7 +42,12 @@ no usable noise value get no weight.
 | `all` | all four | |
 
 `--exponent` selects a fixed exponent of your own instead of a preset, and
-`--name` names that vector (default `SONAR`).
+`--name` names that vector (default `SONAR`). `--name` also renames a single
+preset.
+
+The input must not already carry a vector of the same name. juicer_tools
+would keep the stored one, so `add-norm --out` refuses and asks for another
+`--name`.
 
 ## Options
 

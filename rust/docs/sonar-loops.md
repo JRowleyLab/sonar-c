@@ -18,7 +18,9 @@ sonar loops --hic sample.hic --res 5000 --out loops.bedpe
 | `sonar` | The SONAR detector: a donut (Poisson) test and an image local-maximum test |
 
 Comma-separated combinations are accepted, for example
-`--caller sip,mustache`; a subset is written as a plain union. The ports are
+`--caller sip,mustache`. A subset, like `--legacy_union`, is written as the
+callers' lists one after another: a loop found by two callers appears twice,
+once per caller. The ports are
 close to the reference implementations but not identical to them.
 
 ## How `--caller all` builds the list
@@ -45,14 +47,14 @@ two callers, plus single-caller calls rescued by a second model.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--hic` | required | `.hic`, `.cool` or `.mcool` |
+| `--hic` | required | `.hic` only; cooler files are not read by this command |
 | `--out` | required | Output file |
 | `--res` | 10000 | Resolution in bp |
 | `--norm` | auto | Base normalization: `auto` is the first of KR, SCALE, VC present |
 | `--chroms` | all | Comma-separated chromosomes |
 | `--threads` | all cores | Worker threads |
-| `--band` | 200 | Maximum anchor separation, in bins |
-| `--diag` | 6 | Exclude pairs closer than this many bins |
+| `--band` | 200 | Maximum anchor separation, in bins. Applies to HiCCUPS, Mustache and the SONAR detector; the SIP port uses its own 2000-bin tiles and can return longer loops |
+| `--diag` | 6 | Exclude pairs closer than this many bins. Applies to SIP and the SONAR detector; HiCCUPS uses its own minimum and can return a closer pair |
 | `--dump_feats` | | Write every merged call, kept or not, with its features and score (`--caller all` only) |
 | `--extra_calls name:path` | | Add another caller's list as a voter; repeatable |
 
@@ -111,6 +113,11 @@ With a single caller, `source` is that caller's name. With `--caller sonar`
 it is `base_both`, `base_maxima`, `base_donut` or `sonar_extra`.
 
 ## Notes
+
+- A chromosome name that is not in the file is reported as a warning and
+  contributes no calls; the run still finishes and exits normally.
+- With `--caller all`, rows are grouped by chromosome but not sorted by
+  position. Single-caller and union output is sorted by position.
 
 - `--band` is in bins: 200 bins is 1 Mb at 5 kb and 2 Mb at 10 kb.
 - `--dump_feats` reports re-centred coordinates; its feature columns describe

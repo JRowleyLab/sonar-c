@@ -13,10 +13,14 @@ cooler support: `cargo build --release --no-default-features`.
 with `--no-default-features` and was given a `.cool` or `.mcool`. Rebuild
 with HDF5, or use a `.hic`.
 
+**`this command reads .hic only`.** `sonar loops` and `sonar meta` do not
+read cooler files; `norm`, `add-norm` and `run` do.
+
 **`.hic version N is not supported (need 7, 8 or 9)`.** Re-create the file
 with a juicer_tools release that writes one of those versions.
 
-**`resolution N not present in matrix`** or **`stored at X bp, not N`.** The
+**`resolution N bp not in ...`**, **`resolution N not stored in ...`** or
+**`stored at X bp, not N`.** The
 file does not hold that resolution. For an `.mcool`, either pass the file and
 a `--res` it contains, or name one resolution as
 `file.mcool::/resolutions/5000`.
@@ -54,8 +58,13 @@ differ from `--hic`.
 output. The usual cause is Java running out of memory; raise `--java_mem`.
 
 **`--preset ... fixes the exponent`** or **`--name ... cannot label ...`.**
-Presets carry their own exponent and vector name. For a custom exponent or
-name, give `--exponent` (and `--name`) without `--preset`.
+Presets carry their own exponent. `--name` can rename a single preset but not
+`--preset all`. For a custom exponent, give `--exponent` (and `--name`)
+without `--preset`.
+
+**`already carries a normalization named ...`.** juicer_tools keeps a vector
+the map already has, so adding the same name again would change nothing.
+Write under a new `--name`, or start from a map that does not have it.
 
 ## sonar loops
 

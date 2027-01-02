@@ -2,7 +2,9 @@
 
 Rust implementation of SONAR: per-bin Hi-C noise tracks, noise-aware
 normalization vectors, loop calling and aggregate peak analysis, in one binary.
-It reads `.hic` directly and `.cool` / `.mcool` through the system HDF5 library.
+It reads `.hic` directly. `sonar norm`, `sonar add-norm` and `sonar run` also
+read `.cool` / `.mcool` through the system HDF5 library; `sonar loops` and
+`sonar meta` need a `.hic`.
 
 The Python package in the repository root is independent of this crate.
 

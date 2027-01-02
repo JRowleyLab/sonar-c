@@ -217,6 +217,9 @@ fn build_apa(a: &Args) -> Result<Built> {
     let hicp = a.hic.as_ref().unwrap();
     let loopp = a.loops.as_ref().unwrap();
     let f = hic::HicFile::open(hicp)?;
+    if !f.resolutions.contains(&a.res) {
+        anyhow::bail!("resolution {} bp not in {hicp} (available: {:?})", a.res, f.resolutions);
+    }
     let avail = f.norm_names(a.res)?;
     let norm = if a.norm == "auto" {
         crate::vectors::pick_base_norm(&avail).ok_or_else(|| anyhow::anyhow!(

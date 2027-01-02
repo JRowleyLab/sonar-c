@@ -837,6 +837,20 @@ fn build_noise_tracks(hic: &Path, dir: &Path, res: &[i32], threads: Option<usize
 
 pub fn run_add_norm(a: AddNormArgs, base: &dyn NormSource) -> Result<()> {
     let specs = specs_from_args(&a)?;
+    // juicer_tools addNorm does not replace a vector the file already has: the
+    // stored one keeps being read, so "adding" the name again changes nothing.
+    // Refuse up front, before any noise pass is spent on it.
+    if a.out.is_some() {
+        let src = crate::source::open(&a.hic.to_string_lossy())?;
+        for r in src.resolutions().iter() {
+            let have = src.norm_names(*r).unwrap_or_default();
+            if let Some(s) = specs.iter().find(|s| have.iter().any(|n| *n == s.name)) {
+                bail!("{} already carries a normalization named '{}' (at {} bp). juicer_tools would keep \
+                       the stored vector, so the new one would have no effect: choose another --name, \
+                       or start from a map without it", a.hic.display(), s.name, r);
+            }
+        }
+    }
     let sizes = tracks::load_chrom_sizes(a.chrom_sizes.as_deref())?;
     let mut log = |s: &str| eprintln!("[sonar add-norm] {s}");
 

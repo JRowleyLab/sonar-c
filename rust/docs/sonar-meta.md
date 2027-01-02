@@ -15,7 +15,7 @@ Give either `--hic` with `--loops`, or `--matrix`.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--hic` | | Map to aggregate from |
+| `--hic` | | Map to aggregate from (`.hic` only) |
 | `--loops` | | Loop list: `chrom start1 end1 chrom start2 end2 ...` |
 | `--matrix` | | Score an existing square APA matrix (whitespace-delimited, odd size) |
 | `--res` | 10000 | Resolution in bp |
@@ -27,7 +27,9 @@ For HiChIP use `--norm NONE`: matrix balancing flattens the enrichment the
 pulldown creates. To aggregate on a SONAR-normalized map, name the stored
 vector, for example `--norm SONAR_ADAPTIVE`.
 
-Loops whose window runs off the end of a chromosome are skipped.
+Loops whose window runs off the end of a chromosome are skipped, and so are
+loops whose anchors are further apart than `--band`. The log line reports
+how many were dropped.
 
 ## Aggregation
 

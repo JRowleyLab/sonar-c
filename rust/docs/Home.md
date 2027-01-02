@@ -3,7 +3,12 @@
 `sonar` is a single binary for Hi-C and Micro-C maps. It measures per-bin
 noise, builds noise-aware normalization vectors, calls loops with an ensemble
 of callers, and draws aggregate peak analysis (APA) plots. It reads `.hic`
-(versions 7, 8 and 9) directly and `.cool` / `.mcool` through HDF5.
+(versions 7, 8 and 9) directly.
+
+| Command | `.hic` | `.cool` / `.mcool` |
+|---|---|---|
+| `norm`, `add-norm`, `run` | yes | yes |
+| `loops`, `meta` | yes | no |
 
 | Page | Contents |
 |---|---|

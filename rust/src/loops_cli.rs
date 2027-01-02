@@ -83,8 +83,6 @@ pub struct Args {
     #[arg(long, default_value_t = 0.01)] pub fdr: f64,
     /// Minimum apscore, applied before the FDR cutoff (SIP uses 1.2)
     #[arg(long = "min_apscore", default_value_t = 1.2)] pub min_apscore: f32,
-    /// Emit unfiltered candidates with their scores instead of calling loops
-    #[arg(long, default_value_t = false)] pub candidates_only: bool,
     /// maxima | donut | union
     #[arg(long, default_value = "union")] pub mode: String,
 
@@ -276,6 +274,9 @@ pub fn run(a: Args) -> Result<()> {
         rayon::ThreadPoolBuilder::new().num_threads(t).build_global().ok();
     }
     let f = hic::HicFile::open(&a.hic)?;
+    if !f.resolutions.contains(&a.res) {
+        bail!("resolution {} bp not in {} (available: {:?})", a.res, a.hic, f.resolutions);
+    }
     // NOTE: no eager check on a.norm here — it may be the sentinel "auto",
     // which is resolved below. Validating before resolution rejected "auto"
     // outright, and explicit --norm hid it.
@@ -574,6 +575,12 @@ pub fn run(a: Args) -> Result<()> {
         );
     }
 
+    // The callers run in parallel, so arrival order differs from run to run.
+    // Order by chromosome (as requested), position, then source.
+    let chrom_rank = |c: &str| chroms.iter().position(|x| x == c).unwrap_or(usize::MAX);
+    all.sort_by(|(ta, ca), (tb, cb)| {
+        (chrom_rank(&ca.chrom), ca.i, ca.j, ta.as_str()).cmp(&(chrom_rank(&cb.chrom), cb.i, cb.j, tb.as_str()))
+    });
     let mut w = BufWriter::new(File::create(&a.out)?);
     writeln!(w, "#chrom\tstart1\tend1\tchrom2\tstart2\tend2\tsource\tp_donut\tenr_min\tlambda\tapscore\tregional\tpaths")?;
     for (tag, c) in &all {

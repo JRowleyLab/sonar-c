@@ -112,16 +112,22 @@ impl CoolFile {
         let mut resolutions: Vec<i32> = Vec::new();
         let root: Group = if multi {
             let rg = file.group("resolutions")?;
+            let mut stored: Vec<i32> = Vec::new();
             for name in rg.member_names()? {
                 if let Ok(r) = name.parse::<i32>() {
+                    stored.push(r);
                     if only.map_or(true, |o| o == r) {
                         resolutions.push(r);
                     }
                 }
             }
+            stored.sort();
             resolutions.sort();
-            if resolutions.is_empty() {
+            if stored.is_empty() {
                 bail!("{path}: resolutions/ group holds no numeric resolutions");
+            }
+            if resolutions.is_empty() {
+                bail!("{path}: resolution {} not stored in {fs_path} (have {stored:?})", only.unwrap_or(0));
             }
             rg.group(&resolutions[0].to_string())?
         } else {

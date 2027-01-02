@@ -1,8 +1,8 @@
 # Quick start
 
-All examples assume a map `sample.hic`. A `.cool`, a `.mcool`, or one
-resolution of an `.mcool` (`sample.mcool::/resolutions/5000`) works wherever
-`--hic` is accepted.
+All examples assume a map `sample.hic`. Steps 1 and 2 also accept a `.cool`,
+a `.mcool`, or one resolution of an `.mcool`
+(`sample.mcool::/resolutions/5000`). Steps 3 and 4 need a `.hic`.
 
 ## 1. Noise tracks
 

@@ -91,6 +91,14 @@ fn rd_cstr<R: Read>(r: &mut R) -> Result<String> {
 
 impl HicFile {
     pub fn open(path: &str) -> Result<Self> {
+        // Only the commands that go through `source::open` read coolers; anything
+        // that lands here with one would otherwise fail on a missing file or on
+        // "bad magic", neither of which says what is wrong.
+        let lower = path.to_ascii_lowercase();
+        if lower.ends_with(".cool") || lower.ends_with(".mcool") || lower.contains(".mcool::") {
+            bail!("{path}: this command reads .hic only (.cool/.mcool are read by \
+                   `sonar norm`, `sonar add-norm` and `sonar run`)");
+        }
         let f = File::open(path).with_context(|| format!("opening {path}"))?;
         let mut r = BufReader::new(f);
 
