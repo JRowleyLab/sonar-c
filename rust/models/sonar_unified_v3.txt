@@ -1,0 +1,42 @@
+# SONAR loops unified model v3 (HANDOFF §56) — same protocol as v2 (fit on the binary's own
+# `--dump_feats` features for four maps: H1 in-situ, HFFc6 in-situ, Rao GM12878, K562; target =
+# independent validation, focal enrichment on the sister Micro-C map / same-cell HiChIP at every
+# pixel; pixel features standardized per map by median/IQR of single-caller representatives;
+# composition raw; threshold = median of the per-map 50 %-real tier boundaries).
+#
+# What changed from v2: the `ll` background quadrant was the one AWAY from the diagonal; it is now
+# the LOWER-LEFT quadrant nearest the diagonal, matching donut.rs and HiCCUPS (fixed 2026-09-16).
+# That moved `ll` and `donut` together, so v2's coefficients no longer describe these features.
+# Refit on re-dumped features (--band 500) and re-run validation, both with the fix.
+# Net weights move accordingly: ll +0.18/+0.10 (v2) -> +1.43/+1.41 (v3) on level/slope, donut
+# 1.20/0.74 -> 0.55/-0.20. Leave-one-map-out paired AUC 0.773/0.788/0.726/0.654 -> 0.829/0.839/
+# 0.728/0.672 (H1 / HFFc6 / Rao / K562).
+#
+# Per-map t50 at 10 kb: 0.54 H1, 0.52 HFFc6, 0.42 Rao, 0.44 K562 -> median 0.48.
+# Per-map t50 at  5 kb: 0.60 H1, 0.58 HFFc6, 0.60 Rao                -> median 0.60.
+#   (5 kb rests on THREE maps: K562's CTCF HiChIP has no 5 kb data. Dumps at --band 900, matching
+#    the 5 kb pool's MAXSEP; validation re-run with the fixed lower-left statistic. The spread is
+#    tight, 0.58-0.60, tighter than 10 kb's 0.42-0.54.)
+threshold=0.480000
+threshold_res10000=0.480000
+threshold_res5000=0.600000
+intercept=-1.271947
+S1L_donut_e+0.0=0.360647
+S1L_ll_e+0.0=2.956104
+S1L_h_e+0.0=-0.892614
+S1L_v_e+0.0=-0.677866
+S1_donut_e+0.5=0.775703
+S1_ll_e+0.5=-5.878989
+S1_h_e+0.5=1.076829
+S1_v_e+0.5=0.517939
+S1_donut_e+1.0=-0.589989
+S1_ll_e+1.0=4.351241
+S1_h_e+1.0=-0.309114
+S1_v_e+1.0=0.102434
+S5_asym_e0.0_real=-0.042486
+S5_term_e0.0_real=0.034948
+n_ext=0.466506
+is_sonar=0.344525
+is_hiccups=0.474754
+is_sip=0.007967
+is_mustache=-0.016215

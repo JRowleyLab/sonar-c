@@ -9,6 +9,14 @@ Lightweight Hi-C noise analysis toolkit for `.hic` ([hicstraw](https://github.co
 - Whole-genome noise tracks at requested resolutions.
 - Simple plotting helpers for comparing noise distributions (log-scaled histograms).
 
+## Rust implementation
+
+A Rust implementation, `sonar`, lives in [`rust/`](rust/README.md). It is a
+single binary that adds SONAR normalization vectors, loop calling and
+aggregate peak analysis to the noise tracks, and it is built separately from
+this Python package. See the [Rust documentation](rust/docs/Home.md) for
+installation and usage.
+
 ## Installation
 
 **Default install — both backends (cooler + hicstraw):**

@@ -1,0 +1,10 @@
+# Hi-Q loops rescue model (arm B): KR directional enrichment + pair-directional connectivity.
+# Frozen on Rao 2014 GM12878 10 kb odd chromosomes (refit 2026-09-13 on the §45n pool, HANDOFF §45o);
+# standardized per map by median/IQR of the reference set.
+intercept=-3.866105
+S1_donut_e+0.0=0.343044
+S1_ll_e+0.0=1.762570
+S1_h_e+0.0=-0.057353
+S1_v_e+0.0=0.158565
+S5_asym_e0.0_real=1.393289
+S5_term_e0.0_real=-2.016469
