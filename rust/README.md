@@ -6,6 +6,13 @@ It reads `.hic` directly and `.cool` / `.mcool` through the system HDF5 library.
 
 The Python package in the repository root is independent of this crate.
 
+## Documentation
+
+Full documentation is in [`docs/`](docs/Home.md):
+[installation](docs/Installation.md), [quick start](docs/Quick-start.md),
+one page per command, [output files](docs/Output-files.md) and
+[troubleshooting](docs/Troubleshooting.md).
+
 ## Build
 
 ```bash
@@ -14,7 +21,7 @@ cargo build --release            # needs the HDF5 development files (libhdf5-dev
 cargo build --release --no-default-features   # without .cool/.mcool support
 ```
 
-If HDF5 is not in the Debian/Ubuntu location set in `.cargo/config.toml`, point
+HDF5 is located through `pkg-config`. If it is installed somewhere else, point
 to it with `HDF5_DIR=/path/to/hdf5 cargo build --release`.
 
 The binary is `target/release/sonar`.

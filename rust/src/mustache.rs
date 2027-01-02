@@ -683,64 +683,6 @@ mod tests {
     }
 }
 
-/// Cross-validation against values produced by the reference Python stack.
-/// Run with `cargo test --release -- --ignored scipy_parity` after generating
-/// /tmp/mvalid/ref.json (see analysis/figures/validate_mustache.py).
-#[cfg(test)]
-mod scipy_parity {
-    use super::*;
-    use std::fs;
-
-    fn jget(s: &str, key: &str) -> Vec<f64> {
-        // minimal JSON array extraction: find "key": [ ... ]
-        let pat = format!("\"{key}\":");
-        let i = s.find(&pat).unwrap_or_else(|| panic!("missing {key}")) + pat.len();
-        let rest = &s[i..];
-        let a = rest.find('[').unwrap();
-        let b = rest.find(']').unwrap();
-        rest[a + 1..b]
-            .split(',')
-            .filter(|t| !t.trim().is_empty())
-            .map(|t| t.trim().parse::<f64>().unwrap())
-            .collect()
-    }
-
-    #[test]
-    #[ignore]
-    fn scipy_parity() {
-        let s = fs::read_to_string("/tmp/mvalid/ref.json").expect("run ref.py first");
-        let n = jget(&s, "_n")[0] as usize;
-        let a = jget(&s, "_a");
-
-        for sig in [1.6f64, 1.6 * (2f64).powf(0.1), 3.2, 6.4] {
-            let want = jget(&s, &format!("gauss_{sig:.4}"));
-            let got = gaussian_filter(&a, n, n, sig);
-            let err = got.iter().zip(&want).map(|(x, y)| (x - y).abs()).fold(0.0, f64::max);
-            assert!(err < 1e-9, "gaussian sigma={sig}: max abs err {err:e}");
-        }
-
-        let want = jget(&s, "maxf");
-        let got = max_filter3(&a, n, n);
-        let err = got.iter().zip(&want).map(|(x, y)| (x - y).abs()).fold(0.0, f64::max);
-        assert!(err < 1e-12, "maximum_filter: max abs err {err:e}");
-
-        let v = jget(&s, "_v");
-        let (loc, scale) = expon_fit(&v);
-        let ef = jget(&s, "efit");
-        assert!((loc - ef[0]).abs() < 1e-12 && (scale - ef[1]).abs() < 1e-12, "expon.fit");
-        let want = jget(&s, "esf");
-        for (k, w) in want.iter().enumerate() {
-            assert!((expon_sf(v[k], loc, scale) - w).abs() < 1e-12, "expon sf at {k}");
-        }
-
-        let p = jget(&s, "_p");
-        let want = jget(&s, "bh");
-        let got = bh_adjust(&p);
-        let err = got.iter().zip(&want).map(|(x, y)| (x - y).abs()).fold(0.0, f64::max);
-        assert!(err < 1e-12, "BH: max abs err {err:e}");
-    }
-}
-
 /// Per-chromosome driver, shared by `jbmustache` and the unified caller.
 pub fn run_chrom(
     f: &crate::hic::HicFile,

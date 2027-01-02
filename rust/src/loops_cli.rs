@@ -125,7 +125,7 @@ pub struct Args {
     /// call (HANDOFF §45p/q); `--ensemble rescue` gives the §45k vote+rescue list instead, and
     /// --legacy_union restores the plain union of all callers.
     #[arg(long = "legacy_union", default_value_t = false)] pub legacy_union: bool,
-    /// Rescue model spec (feature=coef lines); default ships with the binary's ref/.
+    /// Rescue model spec (feature=coef lines); the default is compiled into the binary.
     /// `builtin` is the model compiled into the binary. Read only by `--ensemble rescue`.
     #[arg(long = "rescue_model", default_value = "builtin")] pub rescue_model: String,
     /// How `--caller all` builds the SONAR loops list: `unified` (default; HANDOFF §45p — one score for
@@ -178,7 +178,7 @@ pub struct Args {
     #[arg(long, value_enum, default_value_t = Recenter::Singletons)]
     pub recenter: Recenter,
     /// Arm D: covariate-grouped thresholds (HANDOFF §4 noise-weighted FDR) from a
-    /// text spec written by analysis/fit_ihw.py (`boundaries=...` / `weights=...`).
+    /// text spec with `boundaries=...` and `weights=...` lines.
     /// The covariate is the loop-facing directional anchor noise, computed from the
     /// map on the fly. Off by default: byte-identical to the validated port.
     #[arg(long = "hiccups_ihw")] pub hiccups_ihw: Option<String>,
